@@ -52,6 +52,14 @@ class PlayerController(
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            if (error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
+                // normalne na streamie na żywo po dłuższym buforowaniu: wracamy do żywej pozycji
+                player?.let {
+                    it.seekToDefaultPosition()
+                    it.prepare()
+                    return
+                }
+            }
             Log.e(TAG, "Błąd odtwarzania: ${error.errorCodeName}", error)
             emitState("error", describe(error))
         }

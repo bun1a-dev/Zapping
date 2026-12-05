@@ -25,14 +25,22 @@ class PlaybackCoordinator(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var generation = 0
+    private var wantedChannelId: String? = null   // kanał z ostatniego start(), null po stop()
 
     suspend fun start(request: StreamRequest) {
         val mine = ++generation
+        wantedChannelId = request.channelId
         val ticket = session.authorized {
             store.activeChannelId?.let { runCatching { api.releaseStream(it) } }
             api.streamTicket(request)
         }
-        if (mine != generation) return          // w międzyczasie wybrano inny kanał
+        if (mine != generation) {               // w międzyczasie wybrano inny kanał
+            // sesja otwarta dla tego żądania nie trafi do store, więc zamykamy ją tutaj
+            if (request.channelId != wantedChannelId) {
+                scope.launch { runCatching { session.authorized { api.releaseStream(request.channelId) } } }
+            }
+            return
+        }
         store.activeChannelId = request.channelId
 
         val headers = PlaybackHeaders(
@@ -51,6 +59,7 @@ class PlaybackCoordinator(
     /** Zatrzymuje obraz od razu, a sesję po stronie usługi zamyka w tle. */
     fun stop() {
         generation++
+        wantedChannelId = null
         player.stop()
         val channelId = store.activeChannelId ?: return
         store.activeChannelId = null

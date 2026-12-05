@@ -63,7 +63,8 @@ class ServiceApi(
     suspend fun channels(): List<Channel> {
         val list = json(call("GET", "live/channel/all").body).optJSONArray("channelList")
             ?: throw RequestFailedException(0, "Usługa nie zwróciła listy kanałów.")
-        return list.objects().mapNotNull { parseChannel(it) }
+        // jeden uszkodzony wpis nie może zablokować całej listy
+        return list.objects().mapNotNull { runCatching { parseChannel(it) }.getOrNull() }
     }
 
     /** Program z doby zaczynającej się o [dayStartSec] i z doby poprzedniej (tak odpowiada usługa). */
@@ -218,7 +219,7 @@ class ServiceApi(
 
     private fun encode(value: String): String = URLEncoder.encode(value, "UTF-8")
 
-    private fun JSONArray.objects(): List<JSONObject> = (0 until length()).map { getJSONObject(it) }
+    private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
 
     private companion object {
         const val SECONDS_PER_DAY = 86_400L
