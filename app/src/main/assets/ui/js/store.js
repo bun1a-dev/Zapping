@@ -44,6 +44,11 @@ export function programsOfDay(channelId, daysAgo) {
   return (guide.get(channelId) ?? []).filter(program => program.start >= from && program.start < to);
 }
 
+/** Programy, które trwają w którymkolwiek momencie przedziału [from, to). */
+export function programsBetween(channelId, from, to) {
+  return (guide.get(channelId) ?? []).filter(program => program.end > from && program.start < to);
+}
+
 /** Kategorie w kolejności pierwszego wystąpienia wśród kanałów spełniających warunek. */
 export function categories(predicate = () => true) {
   return [...new Set(channels.filter(predicate).map(channel => channel.category))];

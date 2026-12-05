@@ -14,6 +14,7 @@ Nieoficjalny klient Orange TV GO na Google TV i Android TV. Kanały na żywo, ar
 
 - Kanały na żywo z panelem "teraz leci", godzinami programu i paskiem postępu.
 - Archiwum: wybór kanału, dnia i zakończonego programu.
+- Przewodnik programowy: siatka kanałów i godzin na dziś i jutro.
 - Szybka zmiana kanału strzałkami, przyciskami CH+ i CH- oraz cyframi z pilota.
 - Wybór wersji regionalnej kanałów takich jak TVP 3 (przy pierwszym wejściu i w Ustawieniach).
 - Interfejs zaprojektowany pod telewizor: duże elementy, wyraźny fokus, pełna obsługa bez myszy i ekranu dotykowego.
@@ -99,7 +100,6 @@ Otwórz `http://localhost:8000`, przejdź do trybu pełnoekranowego i steruj str
 ## Znane ograniczenia
 
 - Maksymalna jakość obrazu to 720p. Usługa przydziela jakość według typu klienta, a aplikacja zgłasza się jako przeglądarka.
-- Login i PIN wpisuje się klawiaturą numeryczną, więc pole przyjmuje tylko cyfry.
 - CH+ i CH- działają tylko na pilotach, które mają te przyciski. Pilot Chromecasta z Google TV ich nie ma.
 
 ## Zastrzeżenie

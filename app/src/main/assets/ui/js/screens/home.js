@@ -18,7 +18,10 @@ const entry = createNumberEntry({ onCommit: focusChannelNumber });
 let view = 'live';
 let heroChannelId = null;       // kanał, który pokazuje panel "teraz leci"
 
-tabs.forEach(tab => tab.addEventListener('click', () => showView(tab.dataset.tab)));
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  if (tab.dataset.tab === 'guide') router.go('guide');
+  else showView(tab.dataset.tab);
+}));
 onReveal(scrollToFocused);
 document.addEventListener('focusin', event => {
   const id = event.target.dataset?.channel;

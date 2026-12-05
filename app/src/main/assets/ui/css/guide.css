@@ -1,0 +1,34 @@
+/* ---------- Przewodnik ---------- */
+.g-head { position: absolute; left: 64px; right: 64px; top: 34px; height: 110px; }
+.g-head h1 { font-size: 56px; font-weight: 800; }
+.g-head h1 span { color: var(--osd); margin-left: 18px; }
+.g-info { font-size: 28px; color: var(--muted); margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.g-ruler { position: absolute; left: 398px; width: 1458px; top: 160px; height: 36px; }
+.g-tick { position: absolute; top: 0; font-size: 24px; color: var(--muted); font-variant-numeric: tabular-nums; padding-left: 8px; }
+.g-tick::before { content: ''; position: absolute; left: 0; top: 4px; width: 2px; height: 26px; background: var(--surface); }
+
+.g-rows { position: absolute; left: 64px; right: 0; top: 204px; bottom: 0; overflow: hidden; scroll-behavior: smooth; }
+.g-row { display: flex; height: 88px; margin-bottom: 8px; }
+.g-ch {
+  flex: 0 0 326px; display: flex; align-items: center; gap: 18px; padding: 0 20px;
+  background: var(--surface); border-radius: var(--r-tile); text-align: left; margin-right: 8px; width: 326px;
+}
+.g-ch b { font-size: 30px; font-weight: 800; color: var(--osd); font-variant-numeric: tabular-nums; min-width: 56px; }
+.g-ch span { font-size: 26px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-ch:focus { background: var(--raised-hi); }
+
+.g-grid { position: relative; width: 1458px; height: 88px; }
+.g-cell {
+  position: absolute; top: 0; height: 88px; padding: 10px 14px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; text-align: left;
+  background: var(--raised); border-radius: 14px;
+}
+.g-cell.past { background: var(--surface); color: var(--muted); }
+.g-cell.now { background: var(--raised-hi); }
+.g-cell:focus { background: var(--osd); color: var(--deep); }
+.g-title { font-size: 26px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-time { font-size: 20px; opacity: .7; font-variant-numeric: tabular-nums; }
+.g-none { font-size: 24px; color: var(--muted); line-height: 88px; padding-left: 14px; }
+
+.g-now { position: absolute; left: 398px; top: 200px; bottom: 0; width: 3px; background: var(--live); pointer-events: none; z-index: 2; }
