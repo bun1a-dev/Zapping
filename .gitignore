@@ -11,3 +11,4 @@ local.properties
 *.har
 *.keystore
 *.jks
+CLAUDE.md
