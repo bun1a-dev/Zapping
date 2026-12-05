@@ -1,6 +1,6 @@
 #screen-login.active {
-  display: grid; grid-template-columns: 1fr 700px; gap: 120px;
-  align-items: center; padding: 0 150px;
+  display: grid; grid-template-columns: 1fr 900px; gap: 100px;
+  align-items: center; padding: 0 120px;
 }
 
 .login-brand .brand-mark { width: 130px; height: 130px; display: block; margin-bottom: 28px; }
@@ -26,6 +26,12 @@
 .key.action { font-size: 32px; background: var(--surface); }
 .key:focus { background: var(--raised-hi); transform: scale(1.06); }
 .key.action:focus { background: var(--osd); color: var(--deep); }
+
+.keypad.full { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.key-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; }
+.keypad.full .key { height: 84px; font-size: 38px; }
+.keypad.full .key.action { font-size: 30px; }
+.field.active b { color: var(--ink); }
 
 .busy { margin-top: 24px; font-size: 34px; font-weight: 600; color: var(--ink); }
 .busy .spinner { width: 46px; height: 46px; border-width: 6px; }
